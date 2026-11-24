@@ -1,0 +1,399 @@
+{
+  "clip1": {
+    "playable_duration_sec": 210.0,
+    "original_offset_sec": 1440.0,
+    "segment_count": 39,
+    "baseline": {
+      "decisions": {
+        "gold_count": 1,
+        "predicted_count": 3,
+        "TP": 0,
+        "FP": 3,
+        "FN": 1,
+        "missed_ids": [
+          "clip1_dec_1"
+        ],
+        "precision": "0/3 (0.00)",
+        "recall": "0/1 (0.00)",
+        "details": [
+          {
+            "status": "FP",
+            "pred_text": "... With respect to this, once the motion has been filed by the formally, by the panel of prosecutors. The Honorable Defensor is recognized. You may proceed, sir.",
+            "reject_reasons": [
+              "clip1_dec_1:evidence_time_mismatch"
+            ],
+            "pred_start_sec": 27.2,
+            "pred_end_sec": 37.06,
+            "supporting_segment_ids": [
+              "clip1_seg_006"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "Counsel for Respondent is recognized.",
+            "reject_reasons": [
+              "clip1_dec_1:evidence_time_mismatch"
+            ],
+            "pred_start_sec": 64.32,
+            "pred_end_sec": 66.32,
+            "supporting_segment_ids": [
+              "clip1_seg_009"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "... to the proper and respectful discourse. This is not prohibited under the rules. In fact the court has declared that yesterday the rules will not comply with the strict procedur",
+            "reject_reasons": [
+              "clip1_dec_1:evidence_time_mismatch"
+            ],
+            "pred_start_sec": 118.82,
+            "pred_end_sec": 133.82,
+            "supporting_segment_ids": [
+              "clip1_seg_028"
+            ]
+          }
+        ]
+      },
+      "action_items": {
+        "gold_count": 0,
+        "predicted_count": 16,
+        "TP": 0,
+        "FP": 16,
+        "FN": 0,
+        "missed_ids": [],
+        "precision": "0/16 (0.00)",
+        "recall": "undefined (0 gold items)",
+        "details": [
+          {
+            "status": "FP",
+            "pred_text": "is premature at this time. We will do what we did with respect to the motion for the issuance",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 0.0,
+            "pred_end_sec": 4.56,
+            "supporting_segment_ids": [
+              "clip1_seg_001"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "Duterte and Carpia as well as the AMLC records. We require the parties to submit a memoranda",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 12.32,
+            "pred_end_sec": 17.92,
+            "supporting_segment_ids": [
+              "clip1_seg_003"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "and we will be scheduling it for oral arguments by the parties.",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 18.48,
+            "pred_end_sec": 22.8,
+            "supporting_segment_ids": [
+              "clip1_seg_004"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "If that is the desire of the Honorable Senator Judge Cayetano, we will do the same",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 22.8,
+            "pred_end_sec": 27.2,
+            "supporting_segment_ids": [
+              "clip1_seg_005"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "Thank you so much, Your Honor. Honorable Senator Judges, nwing ka-22 ng junio 2026 nagulat at nagdalamhati ang buong bansa sa pamamaril sa isang pa-aralan, may I be allowed to fini",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 37.06,
+            "pred_end_sec": 62.82,
+            "supporting_segment_ids": [
+              "clip1_seg_007"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "So, what is proper is that they present their first witness.",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 84.82,
+            "pred_end_sec": 88.82,
+            "supporting_segment_ids": [
+              "clip1_seg_015"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "We will be presenting our witness, Your Honor.",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 88.82,
+            "pred_end_sec": 90.82,
+            "supporting_segment_ids": [
+              "clip1_seg_016"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "We will not object to the same.",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 97.82,
+            "pred_end_sec": 98.82,
+            "supporting_segment_ids": [
+              "clip1_seg_019"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "Counselor respond and kindly let him finish.",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 98.82,
+            "pred_end_sec": 100.82,
+            "supporting_segment_ids": [
+              "clip1_seg_020"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "I will respond to you.",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 101.82,
+            "pred_end_sec": 102.82,
+            "supporting_segment_ids": [
+              "clip1_seg_022"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "Counselor kindly finish your reply to the rejection of caution for respondent.",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 108.82,
+            "pred_end_sec": 113.82,
+            "supporting_segment_ids": [
+              "clip1_seg_026"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "... to the proper and respectful discourse. This is not prohibited under the rules. In fact the court has declared that yesterday the rules will not comply with the strict procedur",
+            "pred_assignee": null,
+            "pred_deadline": "yesterday",
+            "pred_start_sec": 118.82,
+            "pred_end_sec": 133.82,
+            "supporting_segment_ids": [
+              "clip1_seg_028"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "You honor me. I respond the presiding officer's rule. Um, um, although indeed we will interpret",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 169.26,
+            "pred_end_sec": 176.54,
+            "supporting_segment_ids": [
+              "clip1_seg_031"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "the rules liberally. And although indeed this is a sui generis proceeding, neither will be",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 176.54,
+            "pred_end_sec": 182.3,
+            "supporting_segment_ids": [
+              "clip1_seg_032"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "allowed any dilatory moves and or tactics, and I will bind and hold you to your five minutes on",
+            "pred_assignee": null,
+            "pred_deadline": "five minutes",
+            "pred_start_sec": 182.3,
+            "pred_end_sec": 188.22,
+            "supporting_segment_ids": [
+              "clip1_seg_033"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "... Absolutely your honor. We will afford the same opportunity to the council for respondents when their turn arrives. Thank you your honor. May I proceed your honor?",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 188.82,
+            "pred_end_sec": 198.66,
+            "supporting_segment_ids": [
+              "clip1_seg_035"
+            ]
+          }
+        ]
+      }
+    },
+    "structured_extractor": {
+      "decisions": {
+        "gold_count": 1,
+        "predicted_count": 1,
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "missed_ids": [],
+        "precision": "1/1 (1.00)",
+        "recall": "1/1 (1.00)",
+        "details": [
+          {
+            "status": "TP",
+            "matched_gold_id": "clip1_dec_1",
+            "pred_statement": "Enforce the five minutes speaking limit as a procedural ruling, barring dilatory tactics, and afford the same speaking opportunity to the opposing side when their turn arrives.",
+            "pred_start_sec": 176.54,
+            "pred_end_sec": 198.66,
+            "gold_start_sec": 176.54,
+            "gold_end_sec": 198.66,
+            "start_err_sec": 0.0,
+            "supporting_segment_ids": [
+              "clip1_seg_032",
+              "clip1_seg_033",
+              "clip1_seg_034",
+              "clip1_seg_035"
+            ]
+          }
+        ]
+      },
+      "action_items": {
+        "gold_count": 0,
+        "predicted_count": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "missed_ids": [],
+        "precision": "undefined (0 predictions)",
+        "recall": "undefined (0 gold items)",
+        "details": []
+      },
+      "summary_bullet_count": 2
+    }
+  },
+  "clip2": {
+    "playable_duration_sec": 210.0,
+    "original_offset_sec": 12720.0,
+    "segment_count": 18,
+    "baseline": {
+      "decisions": {
+        "gold_count": 0,
+        "predicted_count": 1,
+        "TP": 0,
+        "FP": 1,
+        "FN": 0,
+        "missed_ids": [],
+        "precision": "0/1 (0.00)",
+        "recall": "undefined (0 gold items)",
+        "details": [
+          {
+            "status": "FP",
+            "pred_text": "Chair in humility accepts the Presiding Officer's lapses",
+            "reject_reasons": [],
+            "pred_start_sec": 201.98,
+            "pred_end_sec": 206.38,
+            "supporting_segment_ids": [
+              "clip2_seg_017"
+            ]
+          }
+        ]
+      },
+      "action_items": {
+        "gold_count": 0,
+        "predicted_count": 4,
+        "TP": 0,
+        "FP": 4,
+        "FN": 0,
+        "missed_ids": [],
+        "precision": "0/4 (0.00)",
+        "recall": "undefined (0 gold items)",
+        "details": [
+          {
+            "status": "FP",
+            "pred_text": "And I just need to put this on record kasi nga, sinasabing wag tayo masyadong technical, pero to a certain extent kailangan naman hu natin, tingnan naman yung rules natin, kasi maa",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 55.94,
+            "pred_end_sec": 74.94,
+            "supporting_segment_ids": [
+              "clip2_seg_004"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "So I want to read into the record. This might be a paraphrase na nung sinabi niya kasi sinasamarize namin ng team ko yung statements. And anyway, di ko na mahalap sa phone ko dahil",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 74.94,
+            "pred_end_sec": 93.94,
+            "supporting_segment_ids": [
+              "clip2_seg_005"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "You're all doing a great job. Like I said, once in a while, we will be called out, even I tell the presiding officer,",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 182.06,
+            "pred_end_sec": 190.06,
+            "supporting_segment_ids": [
+              "clip2_seg_013"
+            ]
+          },
+          {
+            "status": "FP",
+            "pred_text": "call me out, pagsumobra ko, pag medyo nagexeed tayo ng authority natin because we're all just trying to do our jobs here.",
+            "pred_assignee": null,
+            "pred_deadline": null,
+            "pred_start_sec": 190.06,
+            "pred_end_sec": 198.06,
+            "supporting_segment_ids": [
+              "clip2_seg_014"
+            ]
+          }
+        ]
+      }
+    },
+    "structured_extractor": {
+      "decisions": {
+        "gold_count": 0,
+        "predicted_count": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "missed_ids": [],
+        "precision": "undefined (0 predictions)",
+        "recall": "undefined (0 gold items)",
+        "details": []
+      },
+      "action_items": {
+        "gold_count": 0,
+        "predicted_count": 0,
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "missed_ids": [],
+        "precision": "undefined (0 predictions)",
+        "recall": "undefined (0 gold items)",
+        "details": []
+      },
+      "summary_bullet_count": 2
+    }
+  }
+}

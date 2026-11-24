@@ -1,0 +1,71 @@
+{
+  "clip1": {
+    "extractor": "local_structured_discourse_v3",
+    "summary_bullets": [
+      {
+        "text": "Conditional procedure: the chair noted how an earlier motion was handled and stated the same procedure could apply only once a new motion is formally filed.",
+        "supporting_segment_ids": [
+          "clip1_seg_001",
+          "clip1_seg_002",
+          "clip1_seg_003",
+          "clip1_seg_004",
+          "clip1_seg_005",
+          "clip1_seg_006"
+        ],
+        "start_sec": 0.0,
+        "end_sec": 37.06
+      },
+      {
+        "text": "Procedural ruling: Enforce the five minutes speaking limit as a procedural ruling, barring dilatory tactics, and afford the same speaking opportunity to the opposing side when their turn arrives.",
+        "supporting_segment_ids": [
+          "clip1_seg_032",
+          "clip1_seg_033",
+          "clip1_seg_034",
+          "clip1_seg_035"
+        ],
+        "start_sec": 176.54,
+        "end_sec": 198.66
+      }
+    ],
+    "decisions": [
+      {
+        "statement": "Enforce the five minutes speaking limit as a procedural ruling, barring dilatory tactics, and afford the same speaking opportunity to the opposing side when their turn arrives.",
+        "quote": "the rules liberally. And although indeed this is a sui generis proceeding, neither will be allowed any dilatory moves and or tactics, and I will bind and hold you to your five minutes on normal defense. ... Absolutely your honor. We will afford the same opportunity to the council for respondents when their turn arrives. Thank you your honor. May I proceed your honor?",
+        "supporting_segment_ids": [
+          "clip1_seg_032",
+          "clip1_seg_033",
+          "clip1_seg_034",
+          "clip1_seg_035"
+        ],
+        "start_sec": 176.54,
+        "end_sec": 198.66
+      }
+    ],
+    "action_items": []
+  },
+  "clip2": {
+    "extractor": "local_structured_discourse_v3",
+    "summary_bullets": [
+      {
+        "text": "Procedural explanation: a speaker distinguished counsel's role of asking questions from witnesses' role of supplying testimony, without issuing a new ruling.",
+        "supporting_segment_ids": [
+          "clip2_seg_007",
+          "clip2_seg_008"
+        ],
+        "start_sec": 121.68,
+        "end_sec": 154.06
+      },
+      {
+        "text": "Acknowledgment: The chair acknowledged the presiding officer's lapses on the record.",
+        "supporting_segment_ids": [
+          "clip2_seg_017",
+          "clip2_seg_018"
+        ],
+        "start_sec": 201.98,
+        "end_sec": 210.0
+      }
+    ],
+    "decisions": [],
+    "action_items": []
+  }
+}

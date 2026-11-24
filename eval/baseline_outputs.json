@@ -1,0 +1,324 @@
+{
+  "clip1": {
+    "extractor": "keyword_phrase_baseline_v1",
+    "summary_bullets": [
+      {
+        "text": "is premature at this time. We will do what we did with respect to the motion for the issuance",
+        "supporting_segment_ids": [
+          "clip1_seg_001"
+        ],
+        "start_sec": 0.0,
+        "end_sec": 4.56
+      },
+      {
+        "text": "of Sabina at this Tificandum and to Cisticum in regard to the bank accounts of the spouses",
+        "supporting_segment_ids": [
+          "clip1_seg_002"
+        ],
+        "start_sec": 4.56,
+        "end_sec": 11.52
+      },
+      {
+        "text": "Duterte and Carpia as well as the AMLC records. We require the parties to submit a memoranda",
+        "supporting_segment_ids": [
+          "clip1_seg_003"
+        ],
+        "start_sec": 12.32,
+        "end_sec": 17.92
+      }
+    ],
+    "decisions": [
+      {
+        "statement": "... With respect to this, once the motion has been filed by the formally, by the panel of prosecutors. The Honorable Defensor is recognized. You may proceed, sir.",
+        "quote": "... With respect to this, once the motion has been filed by the formally, by the panel of prosecutors. The Honorable Defensor is recognized. You may proceed, sir.",
+        "supporting_segment_ids": [
+          "clip1_seg_006"
+        ],
+        "start_sec": 27.2,
+        "end_sec": 37.06
+      },
+      {
+        "statement": "Counsel for Respondent is recognized.",
+        "quote": "Counsel for Respondent is recognized.",
+        "supporting_segment_ids": [
+          "clip1_seg_009"
+        ],
+        "start_sec": 64.32,
+        "end_sec": 66.32
+      },
+      {
+        "statement": "... to the proper and respectful discourse. This is not prohibited under the rules. In fact the court has declared that yesterday the rules will not comply with the strict procedur",
+        "quote": "... to the proper and respectful discourse. This is not prohibited under the rules. In fact the court has declared that yesterday the rules will not comply with the strict procedures of a judicial proceeding.",
+        "supporting_segment_ids": [
+          "clip1_seg_028"
+        ],
+        "start_sec": 118.82,
+        "end_sec": 133.82
+      }
+    ],
+    "action_items": [
+      {
+        "task": "is premature at this time. We will do what we did with respect to the motion for the issuance",
+        "assignee": null,
+        "deadline": null,
+        "quote": "is premature at this time. We will do what we did with respect to the motion for the issuance",
+        "supporting_segment_ids": [
+          "clip1_seg_001"
+        ],
+        "start_sec": 0.0,
+        "end_sec": 4.56
+      },
+      {
+        "task": "Duterte and Carpia as well as the AMLC records. We require the parties to submit a memoranda",
+        "assignee": null,
+        "deadline": null,
+        "quote": "Duterte and Carpia as well as the AMLC records. We require the parties to submit a memoranda",
+        "supporting_segment_ids": [
+          "clip1_seg_003"
+        ],
+        "start_sec": 12.32,
+        "end_sec": 17.92
+      },
+      {
+        "task": "and we will be scheduling it for oral arguments by the parties.",
+        "assignee": null,
+        "deadline": null,
+        "quote": "and we will be scheduling it for oral arguments by the parties.",
+        "supporting_segment_ids": [
+          "clip1_seg_004"
+        ],
+        "start_sec": 18.48,
+        "end_sec": 22.8
+      },
+      {
+        "task": "If that is the desire of the Honorable Senator Judge Cayetano, we will do the same",
+        "assignee": null,
+        "deadline": null,
+        "quote": "If that is the desire of the Honorable Senator Judge Cayetano, we will do the same",
+        "supporting_segment_ids": [
+          "clip1_seg_005"
+        ],
+        "start_sec": 22.8,
+        "end_sec": 27.2
+      },
+      {
+        "task": "Thank you so much, Your Honor. Honorable Senator Judges, nwing ka-22 ng junio 2026 nagulat at nagdalamhati ang buong bansa sa pamamaril sa isang pa-aralan, may I be allowed to fini",
+        "assignee": null,
+        "deadline": null,
+        "quote": "Thank you so much, Your Honor. Honorable Senator Judges, nwing ka-22 ng junio 2026 nagulat at nagdalamhati ang buong bansa sa pamamaril sa isang pa-aralan, may I be allowed to finish my manifestation. I will not disrespect and interrupt the defense counsel once he has started.",
+        "supporting_segment_ids": [
+          "clip1_seg_007"
+        ],
+        "start_sec": 37.06,
+        "end_sec": 62.82
+      },
+      {
+        "task": "So, what is proper is that they present their first witness.",
+        "assignee": null,
+        "deadline": null,
+        "quote": "So, what is proper is that they present their first witness.",
+        "supporting_segment_ids": [
+          "clip1_seg_015"
+        ],
+        "start_sec": 84.82,
+        "end_sec": 88.82
+      },
+      {
+        "task": "We will be presenting our witness, Your Honor.",
+        "assignee": null,
+        "deadline": null,
+        "quote": "We will be presenting our witness, Your Honor.",
+        "supporting_segment_ids": [
+          "clip1_seg_016"
+        ],
+        "start_sec": 88.82,
+        "end_sec": 90.82
+      },
+      {
+        "task": "We will not object to the same.",
+        "assignee": null,
+        "deadline": null,
+        "quote": "We will not object to the same.",
+        "supporting_segment_ids": [
+          "clip1_seg_019"
+        ],
+        "start_sec": 97.82,
+        "end_sec": 98.82
+      },
+      {
+        "task": "Counselor respond and kindly let him finish.",
+        "assignee": null,
+        "deadline": null,
+        "quote": "Counselor respond and kindly let him finish.",
+        "supporting_segment_ids": [
+          "clip1_seg_020"
+        ],
+        "start_sec": 98.82,
+        "end_sec": 100.82
+      },
+      {
+        "task": "I will respond to you.",
+        "assignee": null,
+        "deadline": null,
+        "quote": "I will respond to you.",
+        "supporting_segment_ids": [
+          "clip1_seg_022"
+        ],
+        "start_sec": 101.82,
+        "end_sec": 102.82
+      },
+      {
+        "task": "Counselor kindly finish your reply to the rejection of caution for respondent.",
+        "assignee": null,
+        "deadline": null,
+        "quote": "Counselor kindly finish your reply to the rejection of caution for respondent.",
+        "supporting_segment_ids": [
+          "clip1_seg_026"
+        ],
+        "start_sec": 108.82,
+        "end_sec": 113.82
+      },
+      {
+        "task": "... to the proper and respectful discourse. This is not prohibited under the rules. In fact the court has declared that yesterday the rules will not comply with the strict procedur",
+        "assignee": null,
+        "deadline": "yesterday",
+        "quote": "... to the proper and respectful discourse. This is not prohibited under the rules. In fact the court has declared that yesterday the rules will not comply with the strict procedures of a judicial proceeding.",
+        "supporting_segment_ids": [
+          "clip1_seg_028"
+        ],
+        "start_sec": 118.82,
+        "end_sec": 133.82
+      },
+      {
+        "task": "You honor me. I respond the presiding officer's rule. Um, um, although indeed we will interpret",
+        "assignee": null,
+        "deadline": null,
+        "quote": "You honor me. I respond the presiding officer's rule. Um, um, although indeed we will interpret",
+        "supporting_segment_ids": [
+          "clip1_seg_031"
+        ],
+        "start_sec": 169.26,
+        "end_sec": 176.54
+      },
+      {
+        "task": "the rules liberally. And although indeed this is a sui generis proceeding, neither will be",
+        "assignee": null,
+        "deadline": null,
+        "quote": "the rules liberally. And although indeed this is a sui generis proceeding, neither will be",
+        "supporting_segment_ids": [
+          "clip1_seg_032"
+        ],
+        "start_sec": 176.54,
+        "end_sec": 182.3
+      },
+      {
+        "task": "allowed any dilatory moves and or tactics, and I will bind and hold you to your five minutes on",
+        "assignee": null,
+        "deadline": "five minutes",
+        "quote": "allowed any dilatory moves and or tactics, and I will bind and hold you to your five minutes on",
+        "supporting_segment_ids": [
+          "clip1_seg_033"
+        ],
+        "start_sec": 182.3,
+        "end_sec": 188.22
+      },
+      {
+        "task": "... Absolutely your honor. We will afford the same opportunity to the council for respondents when their turn arrives. Thank you your honor. May I proceed your honor?",
+        "assignee": null,
+        "deadline": null,
+        "quote": "... Absolutely your honor. We will afford the same opportunity to the council for respondents when their turn arrives. Thank you your honor. May I proceed your honor?",
+        "supporting_segment_ids": [
+          "clip1_seg_035"
+        ],
+        "start_sec": 188.82,
+        "end_sec": 198.66
+      }
+    ]
+  },
+  "clip2": {
+    "extractor": "keyword_phrase_baseline_v1",
+    "summary_bullets": [
+      {
+        "text": "presiding officer. Cautioning, no? Both prosecution and defense. I, too, noticed the esteemed attorney Lorna Kopunan's lengthy explanation on the withdrawal of ",
+        "supporting_segment_ids": [
+          "clip2_seg_001"
+        ],
+        "start_sec": 0.0,
+        "end_sec": 29.0
+      },
+      {
+        "text": "I think it's her first time to also stand up. So I was being very patient in listening to her but I did take note of some statements that sabi ko parang conclus",
+        "supporting_segment_ids": [
+          "clip2_seg_002"
+        ],
+        "start_sec": 29.0,
+        "end_sec": 48.74
+      },
+      {
+        "text": "So okay naman, okay na yon tapos na yon, pero moving forward nga, Mr. Presiding Officer, I agree with you.",
+        "supporting_segment_ids": [
+          "clip2_seg_003"
+        ],
+        "start_sec": 48.74,
+        "end_sec": 55.94
+      }
+    ],
+    "decisions": [
+      {
+        "statement": "Chair in humility accepts the Presiding Officer's lapses",
+        "quote": "Chair in humility accepts the Presiding Officer's lapses",
+        "supporting_segment_ids": [
+          "clip2_seg_017"
+        ],
+        "start_sec": 201.98,
+        "end_sec": 206.38
+      }
+    ],
+    "action_items": [
+      {
+        "task": "And I just need to put this on record kasi nga, sinasabing wag tayo masyadong technical, pero to a certain extent kailangan naman hu natin, tingnan naman yung rules natin, kasi maa",
+        "assignee": null,
+        "deadline": null,
+        "quote": "And I just need to put this on record kasi nga, sinasabing wag tayo masyadong technical, pero to a certain extent kailangan naman hu natin, tingnan naman yung rules natin, kasi maayos hu tayo, di ba?",
+        "supporting_segment_ids": [
+          "clip2_seg_004"
+        ],
+        "start_sec": 55.94,
+        "end_sec": 74.94
+      },
+      {
+        "task": "So I want to read into the record. This might be a paraphrase na nung sinabi niya kasi sinasamarize namin ng team ko yung statements. And anyway, di ko na mahalap sa phone ko dahil",
+        "assignee": null,
+        "deadline": null,
+        "quote": "So I want to read into the record. This might be a paraphrase na nung sinabi niya kasi sinasamarize namin ng team ko yung statements. And anyway, di ko na mahalap sa phone ko dahil kahapun pa yun. But I recall and feel free to correct me but this is a minor thing naman.",
+        "supporting_segment_ids": [
+          "clip2_seg_005"
+        ],
+        "start_sec": 74.94,
+        "end_sec": 93.94
+      },
+      {
+        "task": "You're all doing a great job. Like I said, once in a while, we will be called out, even I tell the presiding officer,",
+        "assignee": null,
+        "deadline": null,
+        "quote": "You're all doing a great job. Like I said, once in a while, we will be called out, even I tell the presiding officer,",
+        "supporting_segment_ids": [
+          "clip2_seg_013"
+        ],
+        "start_sec": 182.06,
+        "end_sec": 190.06
+      },
+      {
+        "task": "call me out, pagsumobra ko, pag medyo nagexeed tayo ng authority natin because we're all just trying to do our jobs here.",
+        "assignee": null,
+        "deadline": null,
+        "quote": "call me out, pagsumobra ko, pag medyo nagexeed tayo ng authority natin because we're all just trying to do our jobs here.",
+        "supporting_segment_ids": [
+          "clip2_seg_014"
+        ],
+        "start_sec": 190.06,
+        "end_sec": 198.06
+      }
+    ]
+  }
+}

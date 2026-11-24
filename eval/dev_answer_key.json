@@ -1,0 +1,106 @@
+{
+  "benchmark": "ph-meeting-action-assistant-dev-v2",
+  "note": "Audio-checked development answer key authored before running the revised structured extractor. Kept strictly outside application extraction inputs. Synthetic regression cases are never included in these recording scores.",
+  "clips": [
+    {
+      "clip_id": "clip1",
+      "audio_filename": "clip1_senate_20260707_002400_002730.mp3",
+      "original_offset_sec": 1440.0,
+      "duration_sec": 210.1,
+      "decisions": [
+        {
+          "id": "clip1_dec_1",
+          "statement": "Presiding Officer enforces the five-minute speaking limit, bars dilatory tactics, and states that respondent's counsel will be afforded the same opportunity when their turn arrives.",
+          "clip_start_sec": 176.54,
+          "clip_end_sec": 198.66,
+          "orig_start_sec": 1616.54,
+          "orig_end_sec": 1638.66,
+          "supporting_quote_hint": "neither will be allowed any dilatory moves and or tactics, and I will bind and hold you to your five minutes ... We will afford the same opportunity to the council for respondents when their turn arrives."
+        }
+      ],
+      "action_items": [],
+      "expected_summary_points": [
+        {
+          "id": "clip1_sum_1",
+          "topic": "Conditional earlier-motion procedure (memoranda and oral arguments would apply only once a new motion is formally filed)",
+          "clip_start_sec": 0.0,
+          "clip_end_sec": 37.06
+        },
+        {
+          "id": "clip1_sum_2",
+          "topic": "Five-minute speaking limit ruling and equal opportunity for respondent's counsel",
+          "clip_start_sec": 176.54,
+          "clip_end_sec": 198.66
+        }
+      ],
+      "excluded_tempting_false_positives": [
+        {
+          "id": "clip1_fp_1",
+          "category": "earlier_motion_conditional",
+          "clip_start_sec": 0.0,
+          "clip_end_sec": 37.06,
+          "reason": "Describes how an earlier subpoena motion was handled and states the same procedure can apply only once prosecutors formally file a new motion."
+        },
+        {
+          "id": "clip1_fp_2",
+          "category": "floor_management_recognition",
+          "clip_start_sec": 34.08,
+          "clip_end_sec": 66.32,
+          "reason": "Recognizing speakers ('is recognized') is routine floor management, not a substantive decision."
+        },
+        {
+          "id": "clip1_fp_3",
+          "category": "immediate_floor_direction",
+          "clip_start_sec": 98.82,
+          "clip_end_sec": 113.82,
+          "reason": "'Kindly let him finish' and 'kindly finish your reply' are immediate in-room directions, not follow-up action items."
+        },
+        {
+          "id": "clip1_fp_4",
+          "category": "speaking_time_request",
+          "clip_start_sec": 158.82,
+          "clip_end_sec": 169.26,
+          "reason": "Filipino request for five minutes ('Hayaan nyo po kaming magbigyan ng 5 minuto') is a request, distinct from the chair's later ruling; five minutes is a speaking duration, not an action deadline."
+        }
+      ]
+    },
+    {
+      "clip_id": "clip2",
+      "audio_filename": "clip2_senate_20260715_033200_033530.mp3",
+      "original_offset_sec": 12720.0,
+      "duration_sec": 210.1,
+      "decisions": [],
+      "action_items": [],
+      "expected_summary_points": [
+        {
+          "id": "clip2_sum_1",
+          "topic": "Distinction between counsel questioning witnesses and witnesses supplying testimony",
+          "clip_start_sec": 121.68,
+          "clip_end_sec": 154.06
+        },
+        {
+          "id": "clip2_sum_2",
+          "topic": "Chair's acknowledgment of presiding officer lapses on the record",
+          "clip_start_sec": 201.98,
+          "clip_end_sec": 210.02
+        }
+      ],
+      "excluded_tempting_false_positives": [
+        {
+          "id": "clip2_fp_1",
+          "category": "procedural_explanation",
+          "clip_start_sec": 121.68,
+          "clip_end_sec": 154.06,
+          "reason": "Explains courtroom role distinction between lawyers asking questions and witnesses testifying; not a new ruling or follow-up assignment."
+        },
+        {
+          "id": "clip2_fp_2",
+          "category": "chair_acknowledgment",
+          "clip_start_sec": 201.98,
+          "clip_end_sec": 210.02,
+          "reason": "Chair's acknowledgment of lapses is an acknowledgment on the record, not a substantive decision or action item."
+        }
+      ]
+    }
+  ]
+}

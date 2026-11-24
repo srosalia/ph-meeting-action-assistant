@@ -1,0 +1,137 @@
+{
+  "clip_id": "clip2",
+  "audio_file": "audio/clip2_senate_20260715_033200_033530.mp3",
+  "model": "faster-whisper:small (ctranslate2 int8, multilingual=True, language=None, vad_filter=False, gap-recovery)",
+  "original_offset_sec": 12720.0,
+  "detected_language": "tl",
+  "language_probability": 0.818,
+  "duration_sec": 210.0,
+  "segments": [
+    {
+      "id": "clip2_seg_001",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 0.0,
+      "end_sec": 29.0,
+      "text": "presiding officer. Cautioning, no? Both prosecution and defense. I, too, noticed the esteemed attorney Lorna Kopunan's lengthy explanation on the withdrawal of the witnesses, but because she is Lorna Kopunan, nakikinig ako in the same way that if I don't know some of your names, makikinig ako sa inyo. Rest, assure."
+    },
+    {
+      "id": "clip2_seg_002",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 29.0,
+      "end_sec": 48.74,
+      "text": "I think it's her first time to also stand up. So I was being very patient in listening to her but I did take note of some statements that sabi ko parang conclusions nato or excessive explanation of her observations which I didn't think were proper."
+    },
+    {
+      "id": "clip2_seg_003",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 48.74,
+      "end_sec": 55.94,
+      "text": "So okay naman, okay na yon tapos na yon, pero moving forward nga, Mr. Presiding Officer, I agree with you."
+    },
+    {
+      "id": "clip2_seg_004",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 55.94,
+      "end_sec": 74.94,
+      "text": "And I just need to put this on record kasi nga, sinasabing wag tayo masyadong technical, pero to a certain extent kailangan naman hu natin, tingnan naman yung rules natin, kasi maayos hu tayo, di ba?"
+    },
+    {
+      "id": "clip2_seg_005",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 74.94,
+      "end_sec": 93.94,
+      "text": "So I want to read into the record. This might be a paraphrase na nung sinabi niya kasi sinasamarize namin ng team ko yung statements. And anyway, di ko na mahalap sa phone ko dahil kahapun pa yun. But I recall and feel free to correct me but this is a minor thing naman."
+    },
+    {
+      "id": "clip2_seg_006",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 93.94,
+      "end_sec": 121.68,
+      "text": "... Parang dinescribe niya kong bakit hindi na daw papupunta hensi ator ni Lopez kasi naman daw napakita na daw ng defense yung video kung san siya ay crying and complaining. So observations na po yun ni ator ni Kapunan, hindi po siya ang witness, hindi po siya ang dapat nagsasabi sa judges na crying and complaining yung isang testigo."
+    },
+    {
+      "id": "clip2_seg_007",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 121.68,
+      "end_sec": 147.06,
+      "text": "...trabaho po yung ang abogado na ielisit yun dun sa witness na mapipresenta doon. So yun po yung reason kung bakit hindi hupe pwede yun. We're not being technical, but neither of you, neither of the lawyers here are allowed to stand up and be the one to explain what you are experiencing."
+    },
+    {
+      "id": "clip2_seg_008",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 147.06,
+      "end_sec": 154.06,
+      "text": "That is for the witness to do. Your job is to ask the witness questions."
+    },
+    {
+      "id": "clip2_seg_009",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 154.06,
+      "end_sec": 160.06,
+      "text": "Yun yun. So to be clear, it's not being technical but it's making sure"
+    },
+    {
+      "id": "clip2_seg_010",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 160.06,
+      "end_sec": 167.06,
+      "text": "that magawa nyo ang trabaho nyo na maayos at magtanong tayo ng maayos sa witnesses"
+    },
+    {
+      "id": "clip2_seg_011",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 167.06,
+      "end_sec": 171.06,
+      "text": "kung di na pala siya pa pupuntay, hindi no need na to say kung ano yung na observe"
+    },
+    {
+      "id": "clip2_seg_012",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 171.06,
+      "end_sec": 182.06,
+      "text": "kasi nga hindi na ho sa inyo yun as lawyers. Yun lang naman po again, my utmost respect for attorney Kapunan and to all of you."
+    },
+    {
+      "id": "clip2_seg_013",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 182.06,
+      "end_sec": 190.06,
+      "text": "You're all doing a great job. Like I said, once in a while, we will be called out, even I tell the presiding officer,"
+    },
+    {
+      "id": "clip2_seg_014",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 190.06,
+      "end_sec": 198.06,
+      "text": "call me out, pagsumobra ko, pag medyo nagexeed tayo ng authority natin because we're all just trying to do our jobs here."
+    },
+    {
+      "id": "clip2_seg_015",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 198.06,
+      "end_sec": 200.02,
+      "text": "So thank you again, everyone, for your time and patience."
+    },
+    {
+      "id": "clip2_seg_016",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 200.02,
+      "end_sec": 201.98,
+      "text": "Thank you, Presiding Officer."
+    },
+    {
+      "id": "clip2_seg_017",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 201.98,
+      "end_sec": 206.38,
+      "text": "Chair in humility accepts the Presiding Officer's lapses"
+    },
+    {
+      "id": "clip2_seg_018",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 206.38,
+      "end_sec": 210.02,
+      "text": "in this regard as twice pointed out by Senator Judge Piaketa."
+    }
+  ]
+}

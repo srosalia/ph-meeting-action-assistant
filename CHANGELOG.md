@@ -1,0 +1,9 @@
+# Changelog — Final Narrow Revision (`ph-meeting-action-assistant`)
+
+## 1. Decision Scorer False-Positive Fixes (`eval/run_eval.py`, `tests/test_worker.py`)
+- **Passive negation:** Expanded `NEGATIVE_POLARITY_RE` to match general active and passive negations of ruling verbs (`not/never/no longer` + base or participle forms such as `was not enforced`, `not approved`, `never imposed`). Added `test_decision_scorer_passive_negation_rejected` confirming `"The five-minute speaking limit was not enforced."` with genuine quote/IDs/timestamps scores `TP=0, FP=1, FN=1`.
+- **Lead-in-only evidence:** Updated `match_decision` to verify that the cited passage itself supports the gold ruling's material duration and limit cue (when the gold ruling specifies a material duration), without special-casing any clip ID, segment ID, or timestamp. Added `test_decision_scorer_lead_in_only_evidence_rejected` confirming exact `clip1_seg_032` (lead-in only) scores `TP=0, FP=1, FN=1` while the full supporting passage (including lead-in + ruling) still scores `TP=1, FP=0, FN=0`.
+
+## 2. Two Wording Edits (`demo_script.md`, `worker/structured_extractor.py`)
+- **July 7 demo (`demo_script.md`):** Labeled the longer ruling-card quote as a frozen-transcript example and instructed presenters on live uploads to locate the decision establishing the five-minute speaking limit and click its live evidence button (noting extra clauses and exact timestamps can vary with ASR segmentation).
+- **July 15 summary (`worker/structured_extractor.py`, `demo_script.md`):** Updated acknowledgment summary rendering (`_render_acknowledgment_summary`) to strip trailing uncertain speaker-attribution clauses and render `"Acknowledgment: The chair acknowledged the presiding officer's lapses on the record."` while preserving the verbatim transcript, segment references, timestamps, and general actor/subject preservation (e.g., `"The committee takes note of the budget forecast."`).

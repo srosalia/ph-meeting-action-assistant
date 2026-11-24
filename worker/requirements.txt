@@ -1,0 +1,5 @@
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+psycopg2-binary==2.9.10
+supabase==2.10.0
+openai==1.58.1

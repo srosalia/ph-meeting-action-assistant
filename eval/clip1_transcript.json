@@ -1,0 +1,284 @@
+{
+  "clip_id": "clip1",
+  "audio_file": "audio/clip1_senate_20260707_002400_002730.mp3",
+  "model": "faster-whisper:small (ctranslate2 int8, multilingual=True, language=None, vad_filter=False, gap-recovery)",
+  "original_offset_sec": 1440.0,
+  "detected_language": "tl",
+  "language_probability": 0.5192,
+  "duration_sec": 210.0,
+  "segments": [
+    {
+      "id": "clip1_seg_001",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 0.0,
+      "end_sec": 4.56,
+      "text": "is premature at this time. We will do what we did with respect to the motion for the issuance"
+    },
+    {
+      "id": "clip1_seg_002",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 4.56,
+      "end_sec": 11.52,
+      "text": "of Sabina at this Tificandum and to Cisticum in regard to the bank accounts of the spouses"
+    },
+    {
+      "id": "clip1_seg_003",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 12.32,
+      "end_sec": 17.92,
+      "text": "Duterte and Carpia as well as the AMLC records. We require the parties to submit a memoranda"
+    },
+    {
+      "id": "clip1_seg_004",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 18.48,
+      "end_sec": 22.8,
+      "text": "and we will be scheduling it for oral arguments by the parties."
+    },
+    {
+      "id": "clip1_seg_005",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 22.8,
+      "end_sec": 27.2,
+      "text": "If that is the desire of the Honorable Senator Judge Cayetano, we will do the same"
+    },
+    {
+      "id": "clip1_seg_006",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 27.2,
+      "end_sec": 37.06,
+      "text": "... With respect to this, once the motion has been filed by the formally, by the panel of prosecutors. The Honorable Defensor is recognized. You may proceed, sir."
+    },
+    {
+      "id": "clip1_seg_007",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 37.06,
+      "end_sec": 62.82,
+      "text": "Thank you so much, Your Honor. Honorable Senator Judges, nwing ka-22 ng junio 2026 nagulat at nagdalamhati ang buong bansa sa pamamaril sa isang pa-aralan, may I be allowed to finish my manifestation. I will not disrespect and interrupt the defense counsel once he has started."
+    },
+    {
+      "id": "clip1_seg_008",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 62.82,
+      "end_sec": 64.32,
+      "text": "I- this is no disrespect, sir."
+    },
+    {
+      "id": "clip1_seg_009",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 64.32,
+      "end_sec": 66.32,
+      "text": "Counsel for Respondent is recognized."
+    },
+    {
+      "id": "clip1_seg_010",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 66.32,
+      "end_sec": 67.32,
+      "text": "Thank you, Your Honor."
+    },
+    {
+      "id": "clip1_seg_011",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 67.32,
+      "end_sec": 71.32,
+      "text": "Your Honor, this is improper, the improper for trial."
+    },
+    {
+      "id": "clip1_seg_012",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 71.32,
+      "end_sec": 75.32,
+      "text": "Manifestation, this is not a manifestation proper for court procedure."
+    },
+    {
+      "id": "clip1_seg_013",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 75.32,
+      "end_sec": 80.32,
+      "text": "This is instead them telling a story, this is a negation by the prosecution"
+    },
+    {
+      "id": "clip1_seg_014",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 80.32,
+      "end_sec": 84.82,
+      "text": "which is not allowed, this is not allowed by any rule in any court."
+    },
+    {
+      "id": "clip1_seg_015",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 84.82,
+      "end_sec": 88.82,
+      "text": "So, what is proper is that they present their first witness."
+    },
+    {
+      "id": "clip1_seg_016",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 88.82,
+      "end_sec": 90.82,
+      "text": "We will be presenting our witness, Your Honor."
+    },
+    {
+      "id": "clip1_seg_017",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 90.82,
+      "end_sec": 94.82,
+      "text": "However, please allow us to freely advocate our position."
+    },
+    {
+      "id": "clip1_seg_018",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 94.82,
+      "end_sec": 97.82,
+      "text": "That's why you're unloading the defense when it's their turn."
+    },
+    {
+      "id": "clip1_seg_019",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 97.82,
+      "end_sec": 98.82,
+      "text": "We will not object to the same."
+    },
+    {
+      "id": "clip1_seg_020",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 98.82,
+      "end_sec": 100.82,
+      "text": "Counselor respond and kindly let him finish."
+    },
+    {
+      "id": "clip1_seg_021",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 100.82,
+      "end_sec": 101.82,
+      "text": "Thank you so much."
+    },
+    {
+      "id": "clip1_seg_022",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 101.82,
+      "end_sec": 102.82,
+      "text": "I will respond to you."
+    },
+    {
+      "id": "clip1_seg_023",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 102.82,
+      "end_sec": 103.82,
+      "text": "Yes, you were saying."
+    },
+    {
+      "id": "clip1_seg_024",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 103.82,
+      "end_sec": 106.82,
+      "text": "Thank you, Honorable Senator Judges."
+    },
+    {
+      "id": "clip1_seg_025",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 106.82,
+      "end_sec": 108.82,
+      "text": "Noong ikadalawang poodalawan."
+    },
+    {
+      "id": "clip1_seg_026",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 108.82,
+      "end_sec": 113.82,
+      "text": "Counselor kindly finish your reply to the rejection of caution for respondent."
+    },
+    {
+      "id": "clip1_seg_027",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 113.82,
+      "end_sec": 118.82,
+      "text": "Allow us to freely advocate our positions"
+    },
+    {
+      "id": "clip1_seg_028",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 118.82,
+      "end_sec": 133.82,
+      "text": "... to the proper and respectful discourse. This is not prohibited under the rules. In fact the court has declared that yesterday the rules will not comply with the strict procedures of a judicial proceeding."
+    },
+    {
+      "id": "clip1_seg_029",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 133.82,
+      "end_sec": 158.82,
+      "text": "... and it would be the proper guidance for the Senator Judges lalo na po sa ating kapua Pilipino na nanonood para mas lalo nilang maunawaan ang ipipresinta namin evidencia. The impeachment is a sui hineris, sui hineris dahil kakaiba ito, hindi ito judicial, administrative or civil or criminal proceeding."
+    },
+    {
+      "id": "clip1_seg_030",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 158.82,
+      "end_sec": 169.26,
+      "text": "... Hayaan nyo po kaming magbigyan ng 5 minuto, parang mailatag namin kung paano namin may prasinta at ang basihan namin sa pagprasintahan ng abing evidencia.\""
+    },
+    {
+      "id": "clip1_seg_031",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 169.26,
+      "end_sec": 176.54,
+      "text": "You honor me. I respond the presiding officer's rule. Um, um, although indeed we will interpret"
+    },
+    {
+      "id": "clip1_seg_032",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 176.54,
+      "end_sec": 182.3,
+      "text": "the rules liberally. And although indeed this is a sui generis proceeding, neither will be"
+    },
+    {
+      "id": "clip1_seg_033",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 182.3,
+      "end_sec": 188.22,
+      "text": "allowed any dilatory moves and or tactics, and I will bind and hold you to your five minutes on"
+    },
+    {
+      "id": "clip1_seg_034",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 188.22,
+      "end_sec": 188.7,
+      "text": "normal defense."
+    },
+    {
+      "id": "clip1_seg_035",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 188.82,
+      "end_sec": 198.66,
+      "text": "... Absolutely your honor. We will afford the same opportunity to the council for respondents when their turn arrives. Thank you your honor. May I proceed your honor?"
+    },
+    {
+      "id": "clip1_seg_036",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 198.66,
+      "end_sec": 201.26,
+      "text": "Honorable Senator Judges,"
+    },
+    {
+      "id": "clip1_seg_037",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 201.26,
+      "end_sec": 204.98,
+      "text": "during the June 22nd, 2026,"
+    },
+    {
+      "id": "clip1_seg_038",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 204.98,
+      "end_sec": 208.06,
+      "text": "the whole nation was angry and angry."
+    },
+    {
+      "id": "clip1_seg_039",
+      "speaker": "Speaker (unidentified)",
+      "start_sec": 208.06,
+      "end_sec": 209.98,
+      "text": "In the yellow light of a parallel,"
+    }
+  ]
+}
