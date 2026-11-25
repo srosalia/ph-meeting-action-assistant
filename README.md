@@ -1,10 +1,24 @@
-# Philippine Meeting & Action Assistant (`ph-meeting-action-assistant`)
+# Philippine Meeting & Action Assistant
 
-A local-first voice meeting assistant for public Philippine government recordings. Upload an audio clip, run asynchronous local multilingual transcription (`faster-whisper`), inspect grounded summaries, procedural decisions, and proposed action items, click any evidence button to seek the audio player to the start of the supporting passage, and persist Confirm/Dismiss review decisions across page reloads.
+Teams preparing meeting minutes need to know what was decided, who has a follow-up, and where to check a disputed detail. Upload a recording to get a timestamped summary, decisions, and proposed actions. A reviewer can play the supporting audio from each item and confirm or dismiss proposed actions. Transcription and review run locally.
 
-## Try the July 7 example
+## Example from the Philippine Senate
 
-Upload the [July 7 clip](audio/clip1_senate_20260707_002400_002730.mp3) with an original-recording offset of 1,440 seconds. Open the five-minute speaking-limit decision and click its evidence button to hear the supporting passage. The [demo walkthrough](demo_script.md) also shows how to confirm and dismiss actions with the labeled review fixture.
+In the July 7 excerpt, the chair gives a speaker **five minutes**. That belongs in the minutes as a speaking limit. In the same clip, the chair describes a filing procedure that would apply if a motion were filed. Recording that discussion as an assignment would give someone a task the chair never issued. The saved extraction has **one decision and zero follow-up actions**.
+
+Upload the [July 7 clip](audio/clip1_senate_20260707_002400_002730.mp3) with an original-recording offset of **1,440 seconds** and click the ruling’s evidence button. The saved transcript illustrates how to find the same passage in the full recording. Fresh transcriptions can place the start slightly earlier or later.
+
+```mermaid
+flowchart TD
+    A["Decision card: five-minute speaking limit"] --> B["Play the supporting passage"]
+    B --> C["Uploaded clip starts playback at 02:56.54"]
+    C --> D["Add the clip offset of 24:00"]
+    D --> E["Same passage in the original recording: 26:56.54"]
+```
+
+[Inspect the extracted decision](eval/extractor_outputs.json) · [Read the timestamped transcript](eval/clip1_transcript.json) · [Open the demo walkthrough](demo_script.md)
+
+The two development clips demonstrate a procedural ruling and when to leave the action list empty. Neither clip contains a genuine follow-up assignment. The walkthrough uses a labeled synthetic fixture to demonstrate that confirmed and dismissed actions retain their status after a refresh.
 
 ## Stack & Model/Browser Setup
 
@@ -54,7 +68,7 @@ Open `http://127.0.0.1:3000`.
 ## Running Tests & Evaluation
 
 ```bash
-# 1. Worker, discourse, semantic decision scorer & playable-bounds regressions (14 tests)
+# 1. Worker, discourse, semantic decision scorer & playable-bounds regressions (16 tests)
 python3 -m unittest tests/test_worker.py -v
 
 # 2. Frozen-transcript baseline vs. structured extractor evaluation (strict 210.00s playable bounds)
