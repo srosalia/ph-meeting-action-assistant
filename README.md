@@ -2,6 +2,10 @@
 
 A local-first voice meeting assistant for public Philippine government recordings. Upload an audio clip, run asynchronous local multilingual transcription (`faster-whisper`), inspect grounded summaries, procedural decisions, and proposed action items, click any evidence button to seek the audio player to the start of the supporting passage, and persist Confirm/Dismiss review decisions across page reloads.
 
+## Try the July 7 example
+
+Upload the [July 7 clip](audio/clip1_senate_20260707_002400_002730.mp3) with an original-recording offset of 1,440 seconds. Open the five-minute speaking-limit decision and click its evidence button to hear the supporting passage. The [demo walkthrough](demo_script.md) also shows how to confirm and dismiss actions with the labeled review fixture.
+
 ## Stack & Model/Browser Setup
 
 - **Web UI & API:** Next.js 14 (TypeScript, App Router, Node 18+) in `web/`
@@ -65,9 +69,9 @@ python3 -m unittest tests/test_browser_e2e.py -v
 
 ## Key Files
 
-- `scripts/seed_demo_fixture.py` — Seeds `[FIXTURE] Synthetic Review Persistence Test` into `./data` (or `--data-dir`).
-- `source_manifest.md` — Direct archive URLs, provenance, container (`210.096s`) vs. playable (`210.00s`) durations, `ffmpeg` commands, and SHA-256 digests.
-- `demo_script.md` — Walkthrough using actual UI card text, live evidence buttons, and the fixture seeder command.
-- `evaluation_report.md` — Semantic decision matching rules, limits, and per-clip baseline vs. structured extractor tables.
-- `CHANGELOG.md` — Summary of the four fixes in this revision.
-- `tests/test_results.txt` — Captured outputs from clean-extract verification.
+- [scripts/seed_demo_fixture.py](scripts/seed_demo_fixture.py) — Seeds `[FIXTURE] Synthetic Review Persistence Test` into `./data` (or `--data-dir`).
+- [source_manifest.md](source_manifest.md) — Direct archive URLs, provenance, container (`210.096s`) vs. playable (`210.00s`) durations, `ffmpeg` commands, and SHA-256 digests.
+- [demo_script.md](demo_script.md) — Walkthrough using actual UI card text, live evidence buttons, and the fixture seeder command.
+- [evaluation_report.md](evaluation_report.md) — Semantic decision matching rules, limits, and per-clip baseline vs. structured extractor tables.
+- [CHANGELOG.md](CHANGELOG.md) — Summary of the four fixes in this revision.
+- [tests/test_results.txt](tests/test_results.txt) — Captured outputs from clean-extract verification.
