@@ -84,9 +84,20 @@ export default function HomePage() {
     }
   }
 
-  async function handleRetry(id: string) {
-    await fetch(`/api/meetings/${id}/retry`, { method: "POST" });
-    await refreshBundle(id);
+  async function handleRetry(meeting: MeetingRecord) {
+    const reprocess = meeting.status === "ready";
+    if (reprocess && !window.confirm("Reprocess this recording? Changed actions will need a new review.")) return;
+    setError(null);
+    try {
+      const suffix = reprocess ? "?action=reprocess" : "";
+      const res = await fetch(`/api/meetings/${meeting.id}/retry${suffix}`, { method: "POST" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not start processing");
+      setBundle(data);
+      await refreshList();
+    } catch (err) {
+      setError(String(err));
+    }
   }
 
   async function handleReview(actionId: string, reviewStatus: "confirmed" | "dismissed" | "unreviewed") {
@@ -193,11 +204,20 @@ export default function HomePage() {
                   </div>
                   <div className="row">
                     <span className={`badge status-${bundle.meeting.status}`}>{bundle.meeting.status}</span>
-                    <button type="button" onClick={() => handleRetry(bundle.meeting.id)}>
-                      Retry Job
-                    </button>
+                    {["failed", "ready"].includes(bundle.meeting.status) && (
+                      <button type="button" onClick={() => handleRetry(bundle.meeting)}>
+                        {bundle.meeting.status === "failed" ? "Retry Job" : "Reprocess recording"}
+                      </button>
+                    )}
                   </div>
                 </div>
+                {bundle.meeting.status !== "ready" && bundle.segments.length > 0 && (
+                  <p className="muted" role="status">
+                    {bundle.meeting.duration_sec !== null
+                      ? "Showing the last completed transcript and review while this attempt is unresolved."
+                      : "Transcript preview only. Extraction has not completed."}
+                  </p>
+                )}
                 {bundle.meeting.error_message && (
                   <p style={{ color: "#b91c1c", marginTop: 8 }}>Error: {bundle.meeting.error_message}</p>
                 )}

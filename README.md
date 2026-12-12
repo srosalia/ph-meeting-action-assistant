@@ -20,6 +20,26 @@ flowchart TD
 
 The two development clips demonstrate a procedural ruling and when to leave the action list empty. Neither clip contains a genuine follow-up assignment. The walkthrough uses a labeled synthetic fixture to demonstrate that confirmed and dismissed actions retain their status after a refresh.
 
+## Retrying and reprocessing
+
+**Retry Job** is available after failure. Use **Reprocess recording** on a completed meeting
+and confirm the prompt to start another attempt. While it runs, reviewers can still check the
+last completed transcript and actions. If the first extraction fails, the transcript may appear
+as a preview without any extracted items.
+
+SQLite publishes the new transcript, playback metadata and validated extraction together.
+A late worker cannot replace a newer result. A review carries forward only for a unique match
+on the task, assignee, deadline, quote and cited speech including its speaker and timestamps.
+Changed or ambiguous items require a fresh review. Previous confirmed and dismissed items
+that no longer match are archived locally with their evidence. To inspect them, run
+
+```bash
+python3 worker/api_bridge.py --data-dir ./data history --meeting-id MEETING_ID
+```
+
+The archive contains transcript excerpts. Apply the same access and retention rules to it
+as to the recording. This change cannot restore decisions lost before the update.
+
 ## Stack & Model/Browser Setup
 
 - **Web UI & API:** Next.js 14 (TypeScript, App Router, Node 18+) in `web/`

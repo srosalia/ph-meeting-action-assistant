@@ -84,10 +84,11 @@ export async function runBridge<T>(args: string[]): Promise<T> {
   return JSON.parse(stdout) as T;
 }
 
-export function spawnBackgroundWorker(meetingId: string): void {
+export function spawnBackgroundWorker(meeting: MeetingRecord): void {
   const child = spawn(
     PYTHON_BIN,
-    ["-m", "worker.pipeline", "--meeting-id", meetingId, "--data-dir", DATA_DIR],
+    ["-m", "worker.pipeline", "--meeting-id", meeting.id, "--data-dir", DATA_DIR,
+      "--expected-attempt", String(meeting.attempt_count)],
     {
       cwd: PROJECT_ROOT,
       env: { ...process.env, LOCAL_DATA_DIR: DATA_DIR },

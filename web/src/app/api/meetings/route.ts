@@ -42,7 +42,7 @@ export async function POST(request: Request) {
       "--original-offset-sec", String(offsetSec),
     ]);
 
-    spawnBackgroundWorker(bundle.meeting.id);
+    spawnBackgroundWorker(bundle.meeting);
     return NextResponse.json(bundle, { status: 202 });
   } catch (err) {
     return NextResponse.json({ error: String(err) }, { status: 500 });

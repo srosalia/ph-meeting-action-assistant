@@ -28,6 +28,7 @@ def process_meeting_job(
     extract_fn: Callable = extract_structured,
     whisper_model: Optional[str] = None,
     extractor_mode: Optional[str] = None,
+    expected_attempt: Optional[int] = None,
 ) -> dict:
     """Execute one meeting transcription + extraction job with persistent state transitions."""
     bundle = store.get_meeting_bundle(meeting_id)
@@ -35,45 +36,33 @@ def process_meeting_job(
         raise ValueError(f"Meeting not found: {meeting_id}")
     meeting = bundle["meeting"]
     audio_path = Path(meeting["storage_path"])
-    if not audio_path.exists():
-        store.update_meeting_status(meeting_id, "failed", error_message=f"Audio file missing: {audio_path}")
-        raise FileNotFoundError(f"Audio file missing: {audio_path}")
-
+    attempt = store.start_attempt(
+        meeting_id, meeting["attempt_count"] if expected_attempt is None else expected_attempt,
+    )
+    preview = None
     try:
-        # Stage 1: Transcribing
-        store.update_meeting_status(meeting_id, "transcribing", error_message=None, increment_attempt=True)
+        if not audio_path.exists():
+            raise FileNotFoundError(f"Audio file missing: {audio_path}")
         t_res = transcribe_fn(audio_path, meeting_id, model_size=whisper_model)
         playable_dur = round(max(0.0, float(t_res["duration_sec"])), 2)
         bounded_segments = clamp_segments_to_playable_bounds(t_res["segments"], playable_dur)
 
-        store.replace_transcript_segments(meeting_id, bounded_segments)
-        store.update_meeting_status(
-            meeting_id,
-            "extracting",
-            error_message=None,
-            duration_sec=playable_dur,
-            detected_language=t_res["detected_language"],
-        )
+        if not store.mark_extracting(meeting_id, attempt):
+            return store.get_meeting_bundle(meeting_id)
 
         # Stage 2: Extracting
+        preview = bounded_segments
         ext = extract_fn(bounded_segments, mode=extractor_mode)
+        preview = None
         ext = clamp_extraction_to_playable_bounds(ext, bounded_segments, playable_dur)
         bound_errors = validate_playable_bounds(ext, bounded_segments, playable_dur)
         if bound_errors:
             raise ValueError(f"Playable bound validation failed: {bound_errors}")
 
-        store.replace_extraction_results(
-            meeting_id,
-            summary_bullets=ext.get("summary_bullets", []),
-            decisions=ext.get("decisions", []),
-            action_items=ext.get("action_items", []),
-        )
-
-        # Stage 3: Ready
-        store.update_meeting_status(meeting_id, "ready", error_message=None)
+        store.publish_results(meeting_id, attempt, bounded_segments, ext, playable_dur, t_res["detected_language"])
         return store.get_meeting_bundle(meeting_id)
     except Exception as exc:
-        store.update_meeting_status(meeting_id, "failed", error_message=f"{type(exc).__name__}: {exc}")
+        store.fail_attempt(meeting_id, attempt, f"{type(exc).__name__}: {exc}", preview)
         raise
 
 
@@ -81,6 +70,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Process one meeting job in the background worker.")
     ap.add_argument("--meeting-id", required=True)
     ap.add_argument("--data-dir", type=Path, default=Path(os.environ.get("LOCAL_DATA_DIR", "./data")))
+    ap.add_argument("--expected-attempt", type=int)
     ap.add_argument("--whisper-model", default=None)
     ap.add_argument("--extractor-mode", default=None)
     args = ap.parse_args(argv)
@@ -90,6 +80,7 @@ def main(argv=None):
         meeting_id=args.meeting_id,
         store=store,
         whisper_model=args.whisper_model,
+        expected_attempt=args.expected_attempt,
         extractor_mode=args.extractor_mode,
     )
     print(f"Meeting {args.meeting_id} processed successfully.")
