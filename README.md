@@ -102,6 +102,9 @@ Open `http://127.0.0.1:3000`.
 # 1. Worker and retry regressions, including concurrent attempts and review history
 EXTRACTOR_MODE=local python3 -m unittest tests/test_worker.py tests/test_reprocessing.py -v
 
+# After building web/, check uploads and retries with temporary SQLite and fake SDKs
+python3 tests/test_web_processing.py
+
 # 2. Frozen-transcript baseline vs. structured extractor evaluation (strict 210.00s playable bounds)
 python3 eval/run_eval.py
 
