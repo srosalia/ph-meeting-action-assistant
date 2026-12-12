@@ -1,6 +1,6 @@
 # Philippine Meeting & Action Assistant
 
-Teams preparing meeting minutes need to know what was decided, who has a follow-up, and where to check a disputed detail. Upload a recording to get a timestamped summary, decisions, and proposed actions. A reviewer can play the supporting audio from each item and confirm or dismiss proposed actions. Transcription and review run locally.
+Teams preparing meeting minutes need to know what was decided, who has a follow-up, and where to check a disputed detail. Upload a recording to get a timestamped summary, decisions, and proposed actions. A reviewer can play the supporting audio from each item and confirm or dismiss proposed actions. The web app processes recordings on the server where you run it.
 
 ## Example from the Philippine Senate
 
@@ -19,6 +19,17 @@ flowchart TD
 [Inspect the extracted decision](eval/extractor_outputs.json) · [Read the timestamped transcript](eval/clip1_transcript.json) · [Open the demo walkthrough](demo_script.md)
 
 The two development clips demonstrate a procedural ruling and when to leave the action list empty. Neither clip contains a genuine follow-up assignment. The walkthrough uses a labeled synthetic fixture to demonstrate that confirmed and dismissed actions retain their status after a refresh.
+
+## Where meeting data goes
+
+Web uploads, retries and reprocessing always run Whisper and the local extractor on the app server.
+The recording and SQLite database stay on that server. If you access the app from another
+computer, the recording will leave your device. The web worker ignores an inherited
+`EXTRACTOR_MODE=openai` and does not receive the OpenAI API key.
+
+Direct Python jobs still support optional OpenAI extraction. Choosing it via `EXTRACTOR_MODE=openai`
+or `--extractor-mode openai` sends transcript text, segment IDs and timestamps to OpenAI.
+Only use it for material you have permission to share. Use `--extractor-mode local` for local extraction.
 
 ## Retrying and reprocessing
 
@@ -95,6 +106,9 @@ Open `http://127.0.0.1:3000`.
 ```bash
 # 1. Worker and retry regressions, including concurrent attempts and review history
 EXTRACTOR_MODE=local python3 -m unittest tests/test_worker.py tests/test_reprocessing.py -v
+
+# After building web/, check uploads and retries with temporary SQLite and fake SDKs
+python3 tests/test_web_processing.py
 
 # 2. Frozen-transcript baseline vs. structured extractor evaluation (strict 210.00s playable bounds)
 python3 eval/run_eval.py
