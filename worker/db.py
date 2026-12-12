@@ -1,11 +1,18 @@
 """Persistence layer supporting local SQLite (default dev/demo) and Supabase Postgres."""
 import json
+import logging
 import os
 import sqlite3
 import uuid
-from datetime import datetime, timezone
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from threading import Event, Thread
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+
+HEARTBEAT_SECONDS = 30
+ATTEMPT_TIMEOUT = timedelta(minutes=5)
 
 
 def utc_now_iso() -> str:
@@ -76,6 +83,13 @@ class LocalSQLiteStore:
                   end_sec REAL NOT NULL,
                   UNIQUE(meeting_id, seq_index)
                 );
+                CREATE TABLE IF NOT EXISTS archived_action_reviews (
+                  action_id TEXT PRIMARY KEY,
+                  meeting_id TEXT NOT NULL REFERENCES meetings(id) ON DELETE CASCADE,
+                  action_json TEXT NOT NULL,
+                  evidence_json TEXT NOT NULL,
+                  archived_at TEXT NOT NULL
+                );
                 CREATE TABLE IF NOT EXISTS action_items (
                   id TEXT PRIMARY KEY,
                   meeting_id TEXT NOT NULL REFERENCES meetings(id) ON DELETE CASCADE,
@@ -139,26 +153,167 @@ class LocalSQLiteStore:
             params.append(meeting_id)
             conn.execute(f"UPDATE meetings SET {', '.join(fields)} WHERE id = ?", params)
 
+    def recover_interrupted(self) -> None:
+        """Expire abandoned jobs on a web refresh. Never restart processing automatically."""
+        now = datetime.now(timezone.utc)
+        with self._connect() as conn:
+            # Consume an expired queue slot too, so a delayed worker cannot claim its retry.
+            conn.execute(
+                """UPDATE meetings SET status='failed', updated_at=?,
+                          attempt_count=attempt_count + (status='queued'),
+                          error_message='Processing was interrupted. Retry the job to continue.'
+                   WHERE status IN ('queued','transcribing','extracting') AND updated_at < ?""",
+                (now.isoformat(), (now - ATTEMPT_TIMEOUT).isoformat()),
+            )
+
+    def keep_attempt_alive(self, meeting_id: str, attempt: int) -> Event:
+        stopped = Event()
+
+        def renew():
+            while not stopped.wait(HEARTBEAT_SECONDS):
+                try:
+                    with self._connect() as conn:
+                        result = conn.execute(
+                            """UPDATE meetings SET updated_at=? WHERE id=? AND attempt_count=?
+                               AND status IN ('transcribing','extracting')""",
+                            (utc_now_iso(), meeting_id, attempt),
+                        )
+                        if not result.rowcount:
+                            return
+                except sqlite3.OperationalError:
+                    logging.exception("Could not renew meeting attempt")
+
+        Thread(target=renew, daemon=True).start()
+        return stopped
+
+    def queue_attempt(self, meeting_id: str, reprocess: bool, expected_attempt: int) -> bool:
+        with self._connect() as conn:
+            cur = conn.execute(
+                """UPDATE meetings SET status='queued', error_message=NULL, updated_at=?
+                   WHERE id=? AND status=? AND attempt_count=?""",
+                (utc_now_iso(), meeting_id, "ready" if reprocess else "failed", expected_attempt),
+            )
+            return bool(cur.rowcount)
+
+    def start_attempt(self, meeting_id: str, expected_attempt: int) -> int:
+        with self._connect() as conn:
+            cur = conn.execute(
+                """UPDATE meetings SET status='transcribing', attempt_count=attempt_count+1,
+                   error_message=NULL, updated_at=? WHERE id=? AND attempt_count=?""",
+                (utc_now_iso(), meeting_id, expected_attempt),
+            )
+            if not cur.rowcount:
+                raise ValueError("Meeting attempt has already changed")
+            return expected_attempt + 1
+
+    def mark_extracting(self, meeting_id: str, attempt: int) -> bool:
+        with self._connect() as conn:
+            cur = conn.execute(
+                """UPDATE meetings SET status='extracting', updated_at=?
+                   WHERE id=? AND attempt_count=? AND status='transcribing'""",
+                (utc_now_iso(), meeting_id, attempt),
+            )
+            return bool(cur.rowcount)
+
+    def fail_attempt(self, meeting_id, attempt, error, preview=None):
+        with self._connect() as conn:
+            cur = conn.execute(
+                """UPDATE meetings SET status='failed', error_message=?, updated_at=?
+                   WHERE id=? AND attempt_count=? AND status IN ('transcribing','extracting')""",
+                (error, utc_now_iso(), meeting_id, attempt),
+            )
+            # A first extraction failure may show a transcript-only preview. Never overwrite
+            # a published bundle or a newer worker's result with an incomplete attempt.
+            if cur.rowcount and attempt == 1 and preview is not None:
+                self._replace_segments(conn, meeting_id, preview)
+
+    def publish_results(self, meeting_id, attempt, segments, extraction, duration_sec, detected_language):
+        """Publish a single validated transcript and its evidence, including playback metadata."""
+        with self._connect() as conn:
+            cur = conn.execute(
+                """UPDATE meetings SET status='ready', error_message=NULL, duration_sec=?,
+                   detected_language=?, updated_at=?
+                   WHERE id=? AND attempt_count=? AND status='extracting'""",
+                (duration_sec, detected_language, utc_now_iso(), meeting_id, attempt),
+            )
+            if not cur.rowcount:
+                return
+            actions = extraction.get("action_items", [])
+            reviews = self._match_reviews(conn, meeting_id, segments, actions)
+            self._replace_segments(conn, meeting_id, segments)
+            self._replace_extraction(
+                conn, meeting_id, extraction.get("summary_bullets", []),
+                extraction.get("decisions", []), actions, reviews,
+            )
+
+    @staticmethod
+    def _match_reviews(conn, meeting_id, segments, actions):
+        """Only carry a review across a unique, exact match of the task and its cited speech."""
+        previous = [dict(row) for row in conn.execute(
+            "SELECT * FROM action_items WHERE meeting_id = ?", (meeting_id,)
+        )]
+        if not previous:
+            return {}
+        old_segments = {r["id"]: dict(r) for r in conn.execute(
+            "SELECT * FROM transcript_segments WHERE meeting_id = ?", (meeting_id,)
+        )}
+        new_segments = {s["id"]: s for s in segments}
+
+        def key(action, source):
+            # Segment IDs are positional. The words, speaker and timing must still agree.
+            evidence = []
+            for sid in action["supporting_segment_ids"]:
+                if sid not in source:
+                    return None
+                seg = source[sid]
+                evidence.append((seg["text"], seg.get("speaker", "Speaker (unidentified)"),
+                                 seg["start_sec"], seg["end_sec"]))
+            return (action["task"], action.get("assignee"), action.get("deadline"),
+                    action["quote"], tuple(evidence))
+
+        for old in previous:
+            old["supporting_segment_ids"] = json.loads(old["supporting_segment_ids"])
+        old_keys = [key(a, old_segments) for a in previous]
+        new_keys = [key(a, new_segments) for a in actions]
+        old_counts, new_counts = Counter(old_keys), Counter(new_keys)
+        matched = {}
+        for old, identity in zip(previous, old_keys):
+            if identity is not None and old_counts[identity] == new_counts[identity] == 1:
+                matched[identity] = old
+            elif old["review_status"] != "unreviewed":
+                cited = [old_segments.get(sid) for sid in old["supporting_segment_ids"]]
+                conn.execute(
+                    """INSERT INTO archived_action_reviews
+                       (action_id, meeting_id, action_json, evidence_json, archived_at)
+                       VALUES (?, ?, ?, ?, ?)""",
+                    (old["id"], meeting_id, json.dumps(old), json.dumps(cited), utc_now_iso()),
+                )
+        return {i: matched[k] for i, k in enumerate(new_keys, 1) if k in matched}
+
     def replace_transcript_segments(self, meeting_id: str, segments: List[Dict[str, Any]]) -> None:
         """Idempotently replace all transcript segments for a meeting in one transaction."""
         with self._connect() as conn:
-            conn.execute("DELETE FROM transcript_segments WHERE meeting_id = ?", (meeting_id,))
-            for idx, seg in enumerate(segments, start=1):
-                conn.execute(
-                    """
-                    INSERT INTO transcript_segments (id, meeting_id, seq_index, speaker, start_sec, end_sec, text)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        seg["id"],
-                        meeting_id,
-                        idx,
-                        seg.get("speaker", "Speaker (unidentified)"),
-                        float(seg["start_sec"]),
-                        float(seg["end_sec"]),
-                        seg["text"],
-                    ),
-                )
+            self._replace_segments(conn, meeting_id, segments)
+
+    @staticmethod
+    def _replace_segments(conn, meeting_id, segments):
+        conn.execute("DELETE FROM transcript_segments WHERE meeting_id = ?", (meeting_id,))
+        for idx, seg in enumerate(segments, start=1):
+            conn.execute(
+                """
+                INSERT INTO transcript_segments (id, meeting_id, seq_index, speaker, start_sec, end_sec, text)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    seg["id"],
+                    meeting_id,
+                    idx,
+                    seg.get("speaker", "Speaker (unidentified)"),
+                    float(seg["start_sec"]),
+                    float(seg["end_sec"]),
+                    seg["text"],
+                ),
+            )
 
     def replace_extraction_results(
         self,
@@ -168,68 +323,76 @@ class LocalSQLiteStore:
         action_items: List[Dict[str, Any]],
     ) -> None:
         """Idempotently replace summary, decisions, and action items in one transaction (no duplicates on retry)."""
-        now = utc_now_iso()
         with self._connect() as conn:
-            conn.execute("DELETE FROM summary_bullets WHERE meeting_id = ?", (meeting_id,))
-            conn.execute("DELETE FROM decisions WHERE meeting_id = ?", (meeting_id,))
-            conn.execute("DELETE FROM action_items WHERE meeting_id = ?", (meeting_id,))
+            self._replace_extraction(conn, meeting_id, summary_bullets, decisions, action_items)
 
-            for idx, b in enumerate(summary_bullets, start=1):
-                conn.execute(
-                    """
-                    INSERT INTO summary_bullets (id, meeting_id, seq_index, text, supporting_segment_ids, start_sec, end_sec)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        str(uuid.uuid4()),
-                        meeting_id,
-                        idx,
-                        b["text"],
-                        json.dumps(b["supporting_segment_ids"]),
-                        float(b["start_sec"]),
-                        float(b["end_sec"]),
-                    ),
-                )
-            for idx, d in enumerate(decisions, start=1):
-                conn.execute(
-                    """
-                    INSERT INTO decisions (id, meeting_id, seq_index, statement, quote, supporting_segment_ids, start_sec, end_sec)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        str(uuid.uuid4()),
-                        meeting_id,
-                        idx,
-                        d["statement"],
-                        d["quote"],
-                        json.dumps(d["supporting_segment_ids"]),
-                        float(d["start_sec"]),
-                        float(d["end_sec"]),
-                    ),
-                )
-            for idx, a in enumerate(action_items, start=1):
-                conn.execute(
-                    """
-                    INSERT INTO action_items (id, meeting_id, seq_index, task, assignee, deadline, quote, supporting_segment_ids, start_sec, end_sec, review_status, updated_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unreviewed', ?)
-                    """,
-                    (
-                        str(uuid.uuid4()),
-                        meeting_id,
-                        idx,
-                        a["task"],
-                        a.get("assignee"),
-                        a.get("deadline"),
-                        a["quote"],
-                        json.dumps(a["supporting_segment_ids"]),
-                        float(a["start_sec"]),
-                        float(a["end_sec"]),
-                        now,
-                    ),
-                )
+    @staticmethod
+    def _replace_extraction(conn, meeting_id, summary_bullets, decisions, action_items, reviews=None):
+        now = utc_now_iso()
+        conn.execute("DELETE FROM summary_bullets WHERE meeting_id = ?", (meeting_id,))
+        conn.execute("DELETE FROM decisions WHERE meeting_id = ?", (meeting_id,))
+        conn.execute("DELETE FROM action_items WHERE meeting_id = ?", (meeting_id,))
+
+        for idx, b in enumerate(summary_bullets, start=1):
+            conn.execute(
+                """
+                INSERT INTO summary_bullets (id, meeting_id, seq_index, text, supporting_segment_ids, start_sec, end_sec)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    str(uuid.uuid4()),
+                    meeting_id,
+                    idx,
+                    b["text"],
+                    json.dumps(b["supporting_segment_ids"]),
+                    float(b["start_sec"]),
+                    float(b["end_sec"]),
+                ),
+            )
+        for idx, d in enumerate(decisions, start=1):
+            conn.execute(
+                """
+                INSERT INTO decisions (id, meeting_id, seq_index, statement, quote, supporting_segment_ids, start_sec, end_sec)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    str(uuid.uuid4()),
+                    meeting_id,
+                    idx,
+                    d["statement"],
+                    d["quote"],
+                    json.dumps(d["supporting_segment_ids"]),
+                    float(d["start_sec"]),
+                    float(d["end_sec"]),
+                ),
+            )
+        for idx, a in enumerate(action_items, start=1):
+            prior = (reviews or {}).get(idx)
+            conn.execute(
+                """
+                INSERT INTO action_items (id, meeting_id, seq_index, task, assignee, deadline, quote, supporting_segment_ids, start_sec, end_sec, review_status, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    prior["id"] if prior else str(uuid.uuid4()),
+                    meeting_id,
+                    idx,
+                    a["task"],
+                    a.get("assignee"),
+                    a.get("deadline"),
+                    a["quote"],
+                    json.dumps(a["supporting_segment_ids"]),
+                    float(a["start_sec"]),
+                    float(a["end_sec"]),
+                    prior["review_status"] if prior else "unreviewed",
+                    prior["updated_at"] if prior else now,
+                ),
+            )
 
     def get_meeting_bundle(self, meeting_id: str) -> Optional[Dict[str, Any]]:
         with self._connect() as conn:
+            # SQLite does not open a read transaction for SELECT automatically.
+            conn.execute("BEGIN")
             row = conn.execute("SELECT * FROM meetings WHERE id = ?", (meeting_id,)).fetchone()
             if row is None:
                 return None
@@ -248,6 +411,18 @@ class LocalSQLiteStore:
                 "decisions": decs,
                 "action_items": acts,
             }
+
+    def get_review_history(self, meeting_id: str) -> List[Dict[str, Any]]:
+        """Return retired reviews with the evidence as it appeared at the time."""
+        with self._connect() as conn:
+            return [
+                {"action": json.loads(r["action_json"]), "segments": json.loads(r["evidence_json"]),
+                 "archived_at": r["archived_at"]}
+                for r in conn.execute(
+                    "SELECT * FROM archived_action_reviews WHERE meeting_id=? ORDER BY archived_at",
+                    (meeting_id,),
+                )
+            ]
 
     def update_action_review_status(self, action_id: str, review_status: str) -> bool:
         if review_status not in ("unreviewed", "confirmed", "dismissed"):

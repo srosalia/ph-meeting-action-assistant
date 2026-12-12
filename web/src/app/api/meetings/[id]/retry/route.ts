@@ -3,10 +3,12 @@ import { MeetingBundle, runBridge, spawnBackgroundWorker } from "@/lib/backend";
 
 export const runtime = "nodejs";
 
-export async function POST(_req: Request, context: { params: { id: string } }) {
+export async function POST(request: Request, context: { params: { id: string } }) {
   try {
-    const bundle = await runBridge<MeetingBundle>(["retry", "--meeting-id", context.params.id]);
-    spawnBackgroundWorker(bundle.meeting.id);
+    const command = new URL(request.url).searchParams.get("action") === "reprocess" ? "reprocess" : "retry";
+    const bundle = await runBridge<MeetingBundle | { error: string }>([command, "--meeting-id", context.params.id]);
+    if ("error" in bundle) return NextResponse.json(bundle, { status: 409 });
+    spawnBackgroundWorker(bundle.meeting);
     return NextResponse.json(bundle, { status: 202 });
   } catch {
     return NextResponse.json({ error: "Meeting not found" }, { status: 404 });

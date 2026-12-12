@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -38,8 +37,9 @@ def main():
     p_create.add_argument("--storage-path", required=True)
     p_create.add_argument("--original-offset-sec", type=float, default=0.0)
 
-    p_retry = sub.add_parser("retry")
-    p_retry.add_argument("--meeting-id", required=True)
+    for command in ("retry", "reprocess", "history"):
+        parser = sub.add_parser(command)
+        parser.add_argument("--meeting-id", required=True)
 
     p_act = sub.add_parser("review-action")
     p_act.add_argument("--action-id", required=True)
@@ -47,6 +47,9 @@ def main():
 
     args = ap.parse_args()
     store = get_store(args.data_dir)
+
+    if args.cmd in ("list", "get", "retry", "reprocess"):
+        store.recover_interrupted()
 
     if args.cmd == "list":
         with store._connect() as conn:
@@ -68,13 +71,22 @@ def main():
             original_offset_sec=args.original_offset_sec,
         )
         print(json.dumps(store.get_meeting_bundle(mid)))
-    elif args.cmd == "retry":
+    elif args.cmd == "history":
+        print(json.dumps({"reviews": store.get_review_history(args.meeting_id)}))
+    elif args.cmd in ("retry", "reprocess"):
         bundle = store.get_meeting_bundle(args.meeting_id)
         if bundle is None:
             print(json.dumps({"error": "not_found"}))
             sys.exit(2)
-        store.update_meeting_status(args.meeting_id, "queued", error_message=None)
-        print(json.dumps(store.get_meeting_bundle(args.meeting_id)))
+        attempt = bundle["meeting"]["attempt_count"]
+        if not store.queue_attempt(args.meeting_id, args.cmd == "reprocess", attempt):
+            print(json.dumps({"error": "Meeting state changed. Refresh before trying again."}))
+            return
+        queued = store.get_meeting_bundle(args.meeting_id)
+        if queued["meeting"]["attempt_count"] != attempt or queued["meeting"]["status"] != "queued":
+            print(json.dumps({"error": "Another attempt already started."}))
+            return
+        print(json.dumps(queued))
     elif args.cmd == "review-action":
         ok = store.update_action_review_status(args.action_id, args.status)
         if not ok:
