@@ -120,6 +120,7 @@ export default function HomePage() {
   }
 
   const offset = bundle?.meeting.original_offset_sec ?? 0;
+  const canStartAttempt = bundle?.meeting.status === "failed" || bundle?.meeting.status === "ready";
 
   return (
     <main>
@@ -208,14 +209,14 @@ export default function HomePage() {
                   </div>
                   <div className="row">
                     <span className={`badge status-${bundle.meeting.status}`}>{bundle.meeting.status}</span>
-                    {["failed", "ready"].includes(bundle.meeting.status) && (
+                    {canStartAttempt && (
                       <button type="button" aria-describedby="retry-mode" onClick={() => handleRetry(bundle.meeting)}>
                         {bundle.meeting.status === "failed" ? "Retry Job" : "Reprocess recording"}
                       </button>
                     )}
                   </div>
                 </div>
-                {["failed", "ready"].includes(bundle.meeting.status) && (
+                {canStartAttempt && (
                   <p id="retry-mode" className="processing-note">
                     <strong>Local processing.</strong> Running this recording again keeps the audio
                     and transcript on this server. No meeting data goes to OpenAI.
