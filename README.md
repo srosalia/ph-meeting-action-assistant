@@ -88,8 +88,8 @@ Open `http://127.0.0.1:3000`.
 ## Running Tests & Evaluation
 
 ```bash
-# 1. Worker, discourse, semantic decision scorer & playable-bounds regressions (16 tests)
-python3 -m unittest tests/test_worker.py -v
+# 1. Worker and retry regressions, including concurrent attempts and review history
+EXTRACTOR_MODE=local python3 -m unittest tests/test_worker.py tests/test_reprocessing.py -v
 
 # 2. Frozen-transcript baseline vs. structured extractor evaluation (strict 210.00s playable bounds)
 python3 eval/run_eval.py
