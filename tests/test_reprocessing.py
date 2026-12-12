@@ -155,3 +155,58 @@ class ReprocessingTests(unittest.TestCase):
             self.assertEqual(saved[field], self.original[field])
         self.assertEqual(self.bridge("history")["reviews"], [])
         self.assertEqual(self.bridge("retry")["meeting"]["status"], "queued")
+
+    def test_expired_attempts_become_retryable_without_losing_the_previous_review(self):
+        import sqlite3
+
+        for stage in ("queued", "transcribing", "extracting"):
+            with self.subTest(stage=stage):
+                queued = self.bridge("reprocess")["meeting"]
+                store = get_store(self.folder)
+                if stage != "queued":
+                    attempt = store.start_attempt(self.mid, queued["attempt_count"])
+                    if stage == "extracting":
+                        store.mark_extracting(self.mid, attempt)
+                self.assertEqual(self.bridge("get")["meeting"]["status"], stage)
+                self.assertIn("error", self.bridge("retry"))
+                # Simulate the worker exiting and the clock moving beyond the recovery window.
+                with sqlite3.connect(self.folder / "assistant.db") as conn:
+                    conn.execute("UPDATE meetings SET updated_at='2000-01-01T00:00:00+00:00' WHERE id=?", (self.mid,))
+                saved = self.bridge("get")
+                self.assertEqual(saved["meeting"]["status"], "failed")
+                self.assertIn("interrupted", saved["meeting"]["error_message"])
+                self.assertEqual(saved["action_items"], self.original["action_items"])
+                self.assertEqual(saved["segments"], self.original["segments"])
+                retry = self.bridge("retry")["meeting"]
+                self.assertEqual(retry["status"], "queued")
+                with self.assertRaises(ValueError):
+                    store.start_attempt(self.mid, queued["attempt_count"])
+                self.assertEqual(self.process()["meeting"]["status"], "ready")
+
+    def test_live_worker_renews_during_slow_transcription(self):
+        import time
+        from unittest.mock import patch
+
+        entered = Event()
+        release = Event()
+
+        def slow(*args, **kwargs):
+            entered.set()
+            if not release.wait(10):
+                raise RuntimeError("Test timed out")
+            return transcript()(*args, **kwargs)
+
+        with patch("worker.db.HEARTBEAT_SECONDS", 0.02), ThreadPoolExecutor(1) as pool:
+            job = pool.submit(self.process, slow)
+            try:
+                self.assertTrue(entered.wait(5))
+                first = self.read()["meeting"]["updated_at"]
+                deadline = time.monotonic() + 3
+                while self.read()["meeting"]["updated_at"] == first:
+                    self.assertLess(time.monotonic(), deadline)
+                    time.sleep(0.01)
+                self.assertEqual(self.bridge("get")["meeting"]["status"], "transcribing")
+                self.assertIn("error", self.bridge("retry"))
+            finally:
+                release.set()
+            self.assertEqual(job.result()["meeting"]["status"], "ready")

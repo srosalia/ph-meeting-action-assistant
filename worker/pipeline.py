@@ -38,6 +38,7 @@ def process_meeting_job(
     attempt = store.start_attempt(
         meeting_id, meeting["attempt_count"] if expected_attempt is None else expected_attempt,
     )
+    heartbeat = store.keep_attempt_alive(meeting_id, attempt)
     preview = None
     try:
         if not audio_path.exists():
@@ -67,6 +68,8 @@ def process_meeting_job(
     except Exception as exc:
         store.fail_attempt(meeting_id, attempt, f"{type(exc).__name__}: {exc}", preview)
         raise
+    finally:
+        heartbeat.set()
 
 
 def main(argv=None):

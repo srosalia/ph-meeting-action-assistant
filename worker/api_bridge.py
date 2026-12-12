@@ -48,6 +48,9 @@ def main():
     args = ap.parse_args()
     store = get_store(args.data_dir)
 
+    if args.cmd in ("list", "get", "retry", "reprocess"):
+        store.recover_interrupted()
+
     if args.cmd == "list":
         with store._connect() as conn:
             rows = [dict(r) for r in conn.execute("SELECT * FROM meetings ORDER BY created_at DESC")]
