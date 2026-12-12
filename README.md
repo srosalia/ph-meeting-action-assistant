@@ -27,6 +27,11 @@ and confirm the prompt to start another attempt. While it runs, reviewers can st
 last completed transcript and actions. If the first extraction fails, the transcript may appear
 as a preview without any extracted items.
 
+Workers refresh their status every 30 seconds. When you open or refresh the web app,
+a queued or processing attempt without an update for five minutes becomes **failed**.
+Use **Retry Job** to start again. Recovery preserves prior reviews and never starts a worker
+automatically. An older worker that resumes cannot publish over the retry.
+
 SQLite publishes the new transcript, playback metadata and validated extraction together.
 A late worker cannot replace a newer result. A review carries forward only for a unique match
 on the task, assignee, deadline, quote and cited speech including its speaker and timestamps.
@@ -44,7 +49,7 @@ as to the recording. This change cannot restore decisions lost before the update
 
 - **Web UI & API:** Next.js 14 (TypeScript, App Router, Node 18+) in `web/`
 - **Background Worker & Extractor:** Python 3.11 + local `faster-whisper` (`small`, CPU `int8`, multilingual decoding with non-silent gap recovery) in `worker/`
-- **Storage:** Zero-credential local SQLite (`worker/db.py`, mirroring `supabase/migrations/001_initial_schema.sql`) + local filesystem audio storage
+- **Storage:** Zero-credential local SQLite (`worker/db.py`, based on `supabase/migrations/001_initial_schema.sql` with a SQLite-only review archive) + local filesystem audio storage
 - **Browser E2E test:** `selenium` + headless `chromium` + `chromedriver` (`tests/test_browser_e2e.py`)
 
 ## Clean-Start Setup

@@ -1,12 +1,18 @@
 """Persistence layer supporting local SQLite (default dev/demo) and Supabase Postgres."""
 import json
+import logging
 import os
 import sqlite3
 import uuid
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from threading import Event, Thread
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+
+
+HEARTBEAT_SECONDS = 30
+ATTEMPT_TIMEOUT = timedelta(minutes=5)
 
 
 def utc_now_iso() -> str:
@@ -146,6 +152,39 @@ class LocalSQLiteStore:
                 fields.append("attempt_count = attempt_count + 1")
             params.append(meeting_id)
             conn.execute(f"UPDATE meetings SET {', '.join(fields)} WHERE id = ?", params)
+
+    def recover_interrupted(self) -> None:
+        """Expire abandoned jobs on a web refresh. Never restart processing automatically."""
+        now = datetime.now(timezone.utc)
+        with self._connect() as conn:
+            # Consume an expired queue slot too, so a delayed worker cannot claim its retry.
+            conn.execute(
+                """UPDATE meetings SET status='failed', updated_at=?,
+                          attempt_count=attempt_count + (status='queued'),
+                          error_message='Processing was interrupted. Retry the job to continue.'
+                   WHERE status IN ('queued','transcribing','extracting') AND updated_at < ?""",
+                (now.isoformat(), (now - ATTEMPT_TIMEOUT).isoformat()),
+            )
+
+    def keep_attempt_alive(self, meeting_id: str, attempt: int) -> Event:
+        stopped = Event()
+
+        def renew():
+            while not stopped.wait(HEARTBEAT_SECONDS):
+                try:
+                    with self._connect() as conn:
+                        result = conn.execute(
+                            """UPDATE meetings SET updated_at=? WHERE id=? AND attempt_count=?
+                               AND status IN ('transcribing','extracting')""",
+                            (utc_now_iso(), meeting_id, attempt),
+                        )
+                        if not result.rowcount:
+                            return
+                except sqlite3.OperationalError:
+                    logging.exception("Could not renew meeting attempt")
+
+        Thread(target=renew, daemon=True).start()
+        return stopped
 
     def queue_attempt(self, meeting_id: str, reprocess: bool, expected_attempt: int) -> bool:
         with self._connect() as conn:
