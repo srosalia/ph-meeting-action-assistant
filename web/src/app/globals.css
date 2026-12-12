@@ -85,3 +85,12 @@ button.dismiss { background: var(--dismissed-bg); border-color: var(--dismissed-
 }
 .muted { color: var(--muted); font-size: 0.88rem; }
 .quote { font-style: italic; color: #334155; margin: 6px 0; font-size: 0.9rem; }
+
+.processing-note {
+  color: var(--text);
+  background: #eff6ff;
+  border-left: 3px solid var(--accent);
+  padding: 10px 12px;
+  margin: 12px 0;
+  font-size: 0.92rem;
+}

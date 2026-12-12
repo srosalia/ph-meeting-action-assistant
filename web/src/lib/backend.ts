@@ -74,11 +74,18 @@ export interface MeetingBundle {
   action_items: ActionItem[];
 }
 
+// Web uploads and retries never opt in to the CLI's optional remote extractor.
+function localWorkerEnv() {
+  const env: NodeJS.ProcessEnv = { ...process.env, LOCAL_DATA_DIR: DATA_DIR, EXTRACTOR_MODE: "local" };
+  delete env.OPENAI_API_KEY;
+  return env;
+}
+
 export async function runBridge<T>(args: string[]): Promise<T> {
   const bridgeScript = path.join(PROJECT_ROOT, "worker", "api_bridge.py");
   const { stdout } = await execFileAsync(PYTHON_BIN, [bridgeScript, "--data-dir", DATA_DIR, ...args], {
     cwd: PROJECT_ROOT,
-    env: { ...process.env, LOCAL_DATA_DIR: DATA_DIR },
+    env: localWorkerEnv(),
     maxBuffer: 10 * 1024 * 1024,
   });
   return JSON.parse(stdout) as T;
@@ -87,11 +94,13 @@ export async function runBridge<T>(args: string[]): Promise<T> {
 export function spawnBackgroundWorker(meeting: MeetingRecord): void {
   const child = spawn(
     PYTHON_BIN,
-    ["-m", "worker.pipeline", "--meeting-id", meeting.id, "--data-dir", DATA_DIR,
-      "--expected-attempt", String(meeting.attempt_count)],
+    [
+      "-m", "worker.pipeline", "--meeting-id", meeting.id, "--data-dir", DATA_DIR,
+      "--expected-attempt", String(meeting.attempt_count), "--extractor-mode", "local",
+    ],
     {
       cwd: PROJECT_ROOT,
-      env: { ...process.env, LOCAL_DATA_DIR: DATA_DIR },
+      env: localWorkerEnv(),
       detached: true,
       stdio: "ignore",
     }

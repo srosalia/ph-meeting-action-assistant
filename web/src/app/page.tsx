@@ -86,7 +86,7 @@ export default function HomePage() {
 
   async function handleRetry(meeting: MeetingRecord) {
     const reprocess = meeting.status === "ready";
-    if (reprocess && !window.confirm("Reprocess this recording? Changed actions will need a new review.")) return;
+    if (reprocess && !window.confirm("Reprocess locally on this server? Changed actions will need a new review.")) return;
     setError(null);
     try {
       const suffix = reprocess ? "?action=reprocess" : "";
@@ -131,7 +131,11 @@ export default function HomePage() {
 
       <section className="card">
         <h2>Upload Recording</h2>
-        <form onSubmit={handleUpload} className="row">
+        <p id="upload-mode" className="processing-note">
+          <strong>Local processing.</strong> This server stores the audio and transcript, transcribes
+          the recording and extracts actions. The web app does not send meeting data to OpenAI.
+        </p>
+        <form onSubmit={handleUpload} className="row" aria-describedby="upload-mode">
           <input
             type="text"
             placeholder="Meeting title (optional)"
@@ -205,12 +209,18 @@ export default function HomePage() {
                   <div className="row">
                     <span className={`badge status-${bundle.meeting.status}`}>{bundle.meeting.status}</span>
                     {["failed", "ready"].includes(bundle.meeting.status) && (
-                      <button type="button" onClick={() => handleRetry(bundle.meeting)}>
+                      <button type="button" aria-describedby="retry-mode" onClick={() => handleRetry(bundle.meeting)}>
                         {bundle.meeting.status === "failed" ? "Retry Job" : "Reprocess recording"}
                       </button>
                     )}
                   </div>
                 </div>
+                {["failed", "ready"].includes(bundle.meeting.status) && (
+                  <p id="retry-mode" className="processing-note">
+                    <strong>Local processing.</strong> Running this recording again keeps the audio
+                    and transcript on this server. No meeting data goes to OpenAI.
+                  </p>
+                )}
                 {bundle.meeting.status !== "ready" && bundle.segments.length > 0 && (
                   <p className="muted" role="status">
                     {bundle.meeting.duration_sec !== null
