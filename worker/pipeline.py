@@ -18,13 +18,12 @@ from .timestamps import (
     clamp_segments_to_playable_bounds,
     validate_playable_bounds,
 )
-from .transcriber import transcribe_audio
 
 
 def process_meeting_job(
     meeting_id: str,
     store: LocalSQLiteStore,
-    transcribe_fn: Callable = transcribe_audio,
+    transcribe_fn: Optional[Callable] = None,
     extract_fn: Callable = extract_structured,
     whisper_model: Optional[str] = None,
     extractor_mode: Optional[str] = None,
@@ -43,6 +42,10 @@ def process_meeting_job(
     try:
         if not audio_path.exists():
             raise FileNotFoundError(f"Audio file missing: {audio_path}")
+        if transcribe_fn is None:
+            # Import speech dependencies inside the attempt so setup errors mark the job failed.
+            from .transcriber import transcribe_audio
+            transcribe_fn = transcribe_audio
         t_res = transcribe_fn(audio_path, meeting_id, model_size=whisper_model)
         playable_dur = round(max(0.0, float(t_res["duration_sec"])), 2)
         bounded_segments = clamp_segments_to_playable_bounds(t_res["segments"], playable_dur)
