@@ -1,5 +1,7 @@
 # Philippine Meeting & Action Assistant
 
+[![CI](https://github.com/srosalia/ph-meeting-action-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/srosalia/ph-meeting-action-assistant/actions/workflows/ci.yml)
+
 Teams preparing meeting minutes need to know what was decided, who has a follow-up, and where to check a disputed detail. Upload a recording to get a timestamped summary, decisions, and proposed actions. A reviewer can play the supporting audio from each item and confirm or dismiss proposed actions. The web app processes recordings on the server where you run it.
 
 ## Example from the Philippine Senate
@@ -128,3 +130,7 @@ python3 -m unittest tests/test_browser_e2e.py -v
 - [evaluation_report.md](evaluation_report.md) — Semantic decision matching rules, limits, and per-clip baseline vs. structured extractor tables.
 - [CHANGELOG.md](CHANGELOG.md) — Summary of the four fixes in this revision.
 - [tests/test_results.txt](tests/test_results.txt) — Captured outputs from clean-extract verification.
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
